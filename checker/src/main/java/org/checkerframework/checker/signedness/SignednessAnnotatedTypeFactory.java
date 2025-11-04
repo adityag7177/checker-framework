@@ -16,6 +16,7 @@ import javax.lang.model.element.Element;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.checkerframework.checker.signedness.qual.BitPattern;
 import org.checkerframework.checker.signedness.qual.PolySigned;
 import org.checkerframework.checker.signedness.qual.Signed;
 import org.checkerframework.checker.signedness.qual.SignedPositive;
@@ -76,6 +77,10 @@ public class SignednessAnnotatedTypeFactory extends BaseAnnotatedTypeFactory {
   protected final AnnotationMirror POLY_SIGNED =
       AnnotationBuilder.fromClass(elements, PolySigned.class);
 
+  /** The @BitPattern annotation. */
+  protected final AnnotationMirror BIT_PATTERN =
+      AnnotationBuilder.fromClass(elements, BitPattern.class);
+
   /** The @NonNegative annotation of the Index Checker, as represented by the Value Checker. */
   private final AnnotationMirror INT_RANGE_FROM_NON_NEGATIVE =
       AnnotationBuilder.fromClass(elements, IntRangeFromNonNegative.class);
@@ -119,6 +124,22 @@ public class SignednessAnnotatedTypeFactory extends BaseAnnotatedTypeFactory {
   @Override
   protected void addComputedTypeAnnotations(Tree tree, AnnotatedTypeMirror type, boolean iUseFlow) {
     Tree.Kind treeKind = tree.getKind();
+
+    // Handle bitwise operations on BitPattern values FIRST, before any other processing
+    if (tree instanceof BinaryTree
+        && (treeKind == Tree.Kind.AND || treeKind == Tree.Kind.OR || treeKind == Tree.Kind.XOR)) {
+      BinaryTree binaryTree = (BinaryTree) tree;
+      AnnotatedTypeMirror leftType = getAnnotatedType(binaryTree.getLeftOperand());
+      AnnotatedTypeMirror rightType = getAnnotatedType(binaryTree.getRightOperand());
+      if (leftType.hasPrimaryAnnotation(BitPattern.class)
+          || rightType.hasPrimaryAnnotation(BitPattern.class)) {
+        type.replaceAnnotation(BIT_PATTERN);
+        // Skip other processing for this tree
+        super.addComputedTypeAnnotations(tree, type, iUseFlow);
+        return;
+      }
+    }
+
     if (treeKind == Tree.Kind.INT_LITERAL) {
       int literalValue = (int) ((LiteralTree) tree).getValue();
       if (literalValue >= 0) {
@@ -133,7 +154,8 @@ public class SignednessAnnotatedTypeFactory extends BaseAnnotatedTypeFactory {
       } else {
         type.replaceAnnotation(SIGNEDNESS_GLB);
       }
-    } else if (!computingAnnotatedTypeMirrorOfLHS) {
+    } else if (!computingAnnotatedTypeMirrorOfLHS && !type.hasPrimaryAnnotation(BitPattern.class)) {
+      // Don't override @BitPattern annotations set by the TreeAnnotator
       addSignedPositiveAnnotation(tree, type);
     }
 
@@ -167,6 +189,10 @@ public class SignednessAnnotatedTypeFactory extends BaseAnnotatedTypeFactory {
    */
   private void addSignedPositiveAnnotation(Tree tree, AnnotatedTypeMirror type) {
     if (tree instanceof TypeCastTree) {
+      return;
+    }
+    // Don't override @BitPattern annotations
+    if (type.hasPrimaryAnnotation(BitPattern.class)) {
       return;
     }
     TypeMirror javaType = type.getUnderlyingType();
@@ -261,7 +287,7 @@ public class SignednessAnnotatedTypeFactory extends BaseAnnotatedTypeFactory {
 
   @Override
   protected TreeAnnotator createTreeAnnotator() {
-    return new ListTreeAnnotator(new SignednessTreeAnnotator(this), super.createTreeAnnotator());
+    return new ListTreeAnnotator(super.createTreeAnnotator(), new SignednessTreeAnnotator(this));
   }
 
   @Override
@@ -292,6 +318,9 @@ public class SignednessAnnotatedTypeFactory extends BaseAnnotatedTypeFactory {
 
     @Override
     public Void visitBinary(BinaryTree tree, AnnotatedTypeMirror type) {
+      AnnotatedTypeMirror leftType = getAnnotatedType(tree.getLeftOperand());
+      AnnotatedTypeMirror rightType = getAnnotatedType(tree.getRightOperand());
+
       switch (tree.getKind()) {
         case LEFT_SHIFT:
         case RIGHT_SHIFT:
@@ -302,12 +331,32 @@ public class SignednessAnnotatedTypeFactory extends BaseAnnotatedTypeFactory {
                   || SignednessShifts.isCastedShiftEitherSignedness(tree, path))) {
             type.replaceAnnotation(SIGNED_POSITIVE);
           } else {
-            AnnotatedTypeMirror lht = getAnnotatedType(tree.getLeftOperand());
-            type.replaceAnnotations(lht.getPrimaryAnnotations());
+            type.replaceAnnotations(leftType.getPrimaryAnnotations());
+          }
+          break;
+        case AND:
+        case OR:
+        case XOR:
+          // Bitwise operations on BitPattern values result in BitPattern
+          if (leftType.hasPrimaryAnnotation(BitPattern.class)
+              || rightType.hasPrimaryAnnotation(BitPattern.class)) {
+            type.replaceAnnotation(BIT_PATTERN);
           }
           break;
         default:
           // Do nothing
+      }
+      return null;
+    }
+
+    @Override
+    public Void visitUnary(com.sun.source.tree.UnaryTree tree, AnnotatedTypeMirror type) {
+      if (tree.getKind() == Tree.Kind.BITWISE_COMPLEMENT) {
+        // Bitwise complement of BitPattern values results in BitPattern
+        AnnotatedTypeMirror operandType = getAnnotatedType(tree.getExpression());
+        if (operandType.hasPrimaryAnnotation(BitPattern.class)) {
+          type.replaceAnnotation(BIT_PATTERN);
+        }
       }
       return null;
     }

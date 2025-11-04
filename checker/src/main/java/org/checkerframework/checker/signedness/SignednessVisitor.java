@@ -6,9 +6,11 @@ import com.sun.source.tree.ExpressionTree;
 import com.sun.source.tree.MethodInvocationTree;
 import com.sun.source.tree.MethodTree;
 import com.sun.source.tree.Tree;
+import com.sun.source.tree.UnaryTree;
 import javax.lang.model.element.ExecutableElement;
 import org.checkerframework.checker.interning.InterningVisitor;
 import org.checkerframework.checker.interning.qual.EqualsMethod;
+import org.checkerframework.checker.signedness.qual.BitPattern;
 import org.checkerframework.checker.signedness.qual.PolySigned;
 import org.checkerframework.checker.signedness.qual.Signed;
 import org.checkerframework.checker.signedness.qual.Unsigned;
@@ -54,6 +56,16 @@ public class SignednessVisitor extends BaseTypeVisitor<SignednessAnnotatedTypeFa
   }
 
   /**
+   * Returns true if an annotated type is annotated as {@link BitPattern}
+   *
+   * @param type the annotated type to be checked
+   * @return true if the annotated type is annotated as {@link BitPattern}
+   */
+  private boolean hasBitPatternAnnotation(AnnotatedTypeMirror type) {
+    return type.hasPrimaryAnnotation(BitPattern.class);
+  }
+
+  /**
    * Enforces the following rules on binary operations involving Unsigned and Signed types:
    *
    * <ul>
@@ -64,6 +76,7 @@ public class SignednessVisitor extends BaseTypeVisitor<SignednessAnnotatedTypeFa
    *   <li>Do not allow non-equality comparisons {@literal {<, <=, >, >=}} on Unsigned types or
    *       PolySigned types.
    *   <li>Do not allow the mixing of Signed and Unsigned types.
+   *   <li>Do not allow arithmetic operations on BitPattern types.
    * </ul>
    */
   @Override
@@ -82,10 +95,37 @@ public class SignednessVisitor extends BaseTypeVisitor<SignednessAnnotatedTypeFa
     switch (kind) {
       case DIVIDE:
       case REMAINDER:
+        // Check for BitPattern in arithmetic operations
+        if (hasBitPatternAnnotation(leftOpType)) {
+          checker.reportError(leftOp, "operation.bitpattern", leftOpType);
+        } else if (hasBitPatternAnnotation(rightOpType)) {
+          checker.reportError(rightOp, "operation.bitpattern", rightOpType);
+        }
+        // Check for unsigned operations
         if (hasUnsignedAnnotation(leftOpType)) {
           checker.reportError(leftOp, "operation.unsignedlhs", kind, leftOpType, rightOpType);
         } else if (hasUnsignedAnnotation(rightOpType)) {
           checker.reportError(rightOp, "operation.unsignedrhs", kind, leftOpType, rightOpType);
+        }
+        break;
+
+      case MINUS:
+      case MULTIPLY:
+        // Check for BitPattern in arithmetic operations
+        if (hasBitPatternAnnotation(leftOpType)) {
+          checker.reportError(leftOp, "operation.bitpattern", leftOpType);
+          break;
+        } else if (hasBitPatternAnnotation(rightOpType)) {
+          checker.reportError(rightOp, "operation.bitpattern", rightOpType);
+          break;
+        }
+        // Check for mixing of Signed and Unsigned types
+        if (leftOpType.hasPrimaryAnnotation(Unsigned.class)
+            && rightOpType.hasPrimaryAnnotation(Signed.class)) {
+          checker.reportError(tree, "operation.mixed.unsignedlhs", kind, leftOpType, rightOpType);
+        } else if (leftOpType.hasPrimaryAnnotation(Signed.class)
+            && rightOpType.hasPrimaryAnnotation(Unsigned.class)) {
+          checker.reportError(tree, "operation.mixed.unsignedrhs", kind, leftOpType, rightOpType);
         }
         break;
 
@@ -135,12 +175,23 @@ public class SignednessVisitor extends BaseTypeVisitor<SignednessAnnotatedTypeFa
 
       case PLUS:
         if (TreeUtils.isStringConcatenation(tree)) {
-          if (!typeHierarchy.isSubtypeShallowEffective(leftOpType, atypeFactory.SIGNED)) {
+          if (hasBitPatternAnnotation(leftOpType)) {
+            checker.reportError(leftOp, "bitpattern.concat");
+          } else if (hasBitPatternAnnotation(rightOpType)) {
+            checker.reportError(rightOp, "bitpattern.concat");
+          } else if (!typeHierarchy.isSubtypeShallowEffective(leftOpType, atypeFactory.SIGNED)) {
             checker.reportError(leftOp, "unsigned.concat");
           } else if (!typeHierarchy.isSubtypeShallowEffective(rightOpType, atypeFactory.SIGNED)) {
             checker.reportError(rightOp, "unsigned.concat");
           }
           break;
+        } else {
+          // Check for BitPattern in arithmetic operations
+          if (hasBitPatternAnnotation(leftOpType)) {
+            checker.reportError(leftOp, "operation.bitpattern", leftOpType);
+          } else if (hasBitPatternAnnotation(rightOpType)) {
+            checker.reportError(rightOp, "operation.bitpattern", rightOpType);
+          }
         }
       // Other plus binary trees should be handled in the default case.
       // fall through
@@ -238,6 +289,7 @@ public class SignednessVisitor extends BaseTypeVisitor<SignednessAnnotatedTypeFa
    *       PolySigned type.
    *   <li>Allow any left shift {@literal {<<=}} assignment.
    *   <li>Do not allow mixing of Signed and Unsigned types.
+   *   <li>Do not allow arithmetic compound assignments on BitPattern types.
    * </ul>
    */
   @Override
@@ -256,6 +308,11 @@ public class SignednessVisitor extends BaseTypeVisitor<SignednessAnnotatedTypeFa
     switch (kind) {
       case DIVIDE_ASSIGNMENT:
       case REMAINDER_ASSIGNMENT:
+        // Check for BitPattern in arithmetic compound assignments
+        if (hasBitPatternAnnotation(varType)) {
+          checker.reportError(var, "compound.assignment.bitpattern", varType);
+          return null;
+        }
         if (hasUnsignedAnnotation(varType)) {
           checker.reportError(
               var,
@@ -270,6 +327,15 @@ public class SignednessVisitor extends BaseTypeVisitor<SignednessAnnotatedTypeFa
               kindWithoutAssignment(kind),
               varType,
               exprType);
+        }
+        break;
+
+      case MINUS_ASSIGNMENT:
+      case MULTIPLY_ASSIGNMENT:
+        // Check for BitPattern in arithmetic compound assignments
+        if (hasBitPatternAnnotation(varType)) {
+          checker.reportError(var, "compound.assignment.bitpattern", varType);
+          return null;
         }
         break;
 
@@ -300,10 +366,18 @@ public class SignednessVisitor extends BaseTypeVisitor<SignednessAnnotatedTypeFa
 
       case PLUS_ASSIGNMENT:
         if (TreeUtils.isStringCompoundConcatenation(tree)) {
-          if (!typeHierarchy.isSubtypeShallowEffective(exprType, atypeFactory.SIGNED)) {
+          if (hasBitPatternAnnotation(exprType)) {
+            checker.reportError(tree.getExpression(), "bitpattern.concat");
+          } else if (!typeHierarchy.isSubtypeShallowEffective(exprType, atypeFactory.SIGNED)) {
             checker.reportError(tree.getExpression(), "unsigned.concat");
           }
           break;
+        } else {
+          // Check for BitPattern in arithmetic compound assignments
+          if (hasBitPatternAnnotation(varType)) {
+            checker.reportError(var, "compound.assignment.bitpattern", varType);
+            return null;
+          }
         }
       // Other plus binary trees should be handled in the default case.
       // fall through
@@ -328,6 +402,31 @@ public class SignednessVisitor extends BaseTypeVisitor<SignednessAnnotatedTypeFa
         break;
     }
     return super.visitCompoundAssignment(tree, p);
+  }
+
+  /**
+   * Enforces the following rule on unary operations:
+   *
+   * <ul>
+   *   <li>Do not allow increment or decrement operations on BitPattern types.
+   * </ul>
+   */
+  @Override
+  public Void visitUnary(UnaryTree tree, Void p) {
+    Tree.Kind kind = tree.getKind();
+
+    if (kind == Tree.Kind.PREFIX_INCREMENT
+        || kind == Tree.Kind.PREFIX_DECREMENT
+        || kind == Tree.Kind.POSTFIX_INCREMENT
+        || kind == Tree.Kind.POSTFIX_DECREMENT) {
+      AnnotatedTypeMirror operandType = atypeFactory.getAnnotatedType(tree.getExpression());
+      if (hasBitPatternAnnotation(operandType)) {
+        checker.reportError(tree, "unary.bitpattern");
+        return null;
+      }
+    }
+
+    return super.visitUnary(tree, p);
   }
 
   @Override
