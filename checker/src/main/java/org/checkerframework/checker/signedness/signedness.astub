@@ -14,3 +14,49 @@ class Float {
   static float intBitsToFloat(@BitPattern int bits);
 }
 
+// Integer bit manipulation methods
+class Integer {
+  static @BitPattern int reverse(@BitPattern int i);
+  static @BitPattern int reverseBytes(@BitPattern int i);
+  static @BitPattern int rotateLeft(@BitPattern int i, int distance);
+  static @BitPattern int rotateRight(@BitPattern int i, int distance);
+  static @BitPattern int highestOneBit(@BitPattern int i);
+  static @BitPattern int lowestOneBit(@BitPattern int i);
+  static int bitCount(@BitPattern int i);
+  static int numberOfLeadingZeros(@BitPattern int i);
+  static int numberOfTrailingZeros(@BitPattern int i);
+}
+
+class Long {
+  static @BitPattern long reverse(@BitPattern long i);
+  static @BitPattern long reverseBytes(@BitPattern long i);
+  static @BitPattern long rotateLeft(@BitPattern long i, int distance);
+  static @BitPattern long rotateRight(@BitPattern long i, int distance);
+  static @BitPattern long highestOneBit(@BitPattern long i);
+  static @BitPattern long lowestOneBit(@BitPattern long i);
+  static int bitCount(@BitPattern long i);
+  static int numberOfLeadingZeros(@BitPattern long i);
+  static int numberOfTrailingZeros(@BitPattern long i);
+}
+
+class Short {
+  static @BitPattern short reverseBytes(@BitPattern short i);
+}
+
+class Character {
+  static @BitPattern char reverseBytes(@BitPattern char ch);
+}
+
+class System {
+  static @BitPattern int identityHashCode(Object x);
+}
+
+package java.util;
+
+import org.checkerframework.checker.signedness.qual.BitPattern;
+
+class BitSet {
+  @BitPattern long[] toLongArray();
+  byte[] toByteArray();
+}
+

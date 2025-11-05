@@ -1,0 +1,175 @@
+1. In my successes.txt file, I go into greater detail regarding my use of Claude 4.5 sonnet and how it was due to issues that I found in my previous
+usages of ChatGPT 5, which became more apparent once I also started increasing my usage of the ChatGPT 5 model availble on the official website.
+However, during my implementation of project 2, I found that I had several issues with the Claude 4.5 Sonnet model built into Cursor, specifically
+around the development of my front-end implementation. Due to this, when I decided to transition my preferred models, I first tested out the
+following models sequentially to determine the most optimal one:
+
+    - ChatGPT 5 + ChatGPT 5 Codex
+    - Google Gemini 2.5
+    - Composer 1 (Cursor Developed Model)
+    - Claude 4.5 Sonnet
+
+I went into a greater amount of detail regarding my decision to choose each of the above models in my successes.txt file, but to summarize,
+I found that based off of online discussion forums and articles, many individuals considered the first 4 (GPT 5, GPT 5 Codex, Gemini 2.5,
+and Claude 4.5 Sonnet) to be the best currently avaiable models for programming use. Additionally, in my successes.txt file, I discuss how
+I previously noticed a siginificant difference between the quality of the ChatGPT 5 API that Cursor uses in comparsion to the model available
+on the official website. Due to this, I felt that a similar trend might also occur for the other models, and the official product versions
+of each AI model would typically also be superior as they are the flagship products and are the preferred choice for any user that is not
+involved in the field of computer science or programming. Due to this, I wanted to try Composer 1, which was the in-house model developed
+by Cursor and as such is technically their flagship AI model as well.
+
+I found that for the above models other than Claude 4.5 Sonnet, I had great difficulty and ultimately had to restart a number of times. Additionally,
+due to the lack of quality of the outputs produced by said models, there were numerous times in which I had to restart and manually prune much of
+the data and content in the shared .txt files that I was utilizing to share data with the AI models. Specifically, these were my summarized results
+for my experience with each of the AI models, and I found that each of them were fairly neutral or slightly negative for this assignment:
+
+    - ChatGPT 5:
+        This model was the fairly effective. Due to its ability to effectively access the internet + URLs provided and parse them for relevant
+        information, I found that it was very easy to work alongside it in order to develop a foundational understanding about the assignment
+        and use it to learn more efficiently. However, much of this was from my interactions with the flagship model available on the ChatGPT
+        official website, but I believe that much of this effectiveness would also occur for the built-in model in Cursor as well.
+
+        However, during the implementation process, I found that it struggled with being able to maintain a substantial context window, and there were
+        numerous times in which it would forget crucial information (was able to identify using "Big Daddy" strategy). Additionally, because
+        I found that the quality of the output would diminish around when it reached 50% context used, this made it difficult to maintain a
+        large conversation chat with it, as I would have to restart the chat fairly quickly (this was also because when I would have it learn the
+        context from previous chats + information from said chats, around 25% of the context window would already be used, which also limited
+        the overall length of the chat fairly significantly).
+
+        Lastly, I found that when it would encounters that it could not solve in 1-2 iterations, it would begin a cycle of incorrect implementations
+        that would progressively create more issues. There was a specific occurance where I allowed it to iterate on its own as a means of self-
+        correcting, but the end result was a solution that broke the already existing implementation in its entirety, forcing a full restart.
+
+        Overall, it was not very effective for this assignment and ran into several issues.
+
+    - ChatGPT 5 Codex
+        This model was a bit more effective regarding the coding implementation, as it was able to identify and solve some of the more simpler
+        problems that I encountered (in each of the issues that it encountered with me, I worked alongisde and prompted the AI -> I did not
+        allow it to self iterate or self correct on its own and ensured that some level of human guidance was always present). Additionally,
+        I felt that it did a much better job of repeated referencing existing implementations (the already existing type qualifier implementations)
+        and compare them to the Checker-Framework manual to develop a strong understanding of the implementation. I was a bit curious why this
+        was the case, so I did some extended research regarding the development of GPT Codex and how it differs from the flagship GPT 5 model:
+
+            - https://openai.com/index/introducing-upgrades-to-codex/
+            - https://medium.com/@leucopsis/gpt-5-codex-review-60a9868d68dd
+            - https://www.seangoedecke.com/ai-research-with-codex/
+            - https://www.youtube.com/watch?v=yqtujbev9zI
+
+        While the above sources listed were the not entirety of the ones that I examined, I found that they represent my core learnings. Overall,
+        I learned that GPT 5 Codex was designed to be a model specifically deisgned to aid in coding tasks, and due to this, has a much larger
+        context window, is able to reason much more deeply, and is much more specialized for programming and computer science related tasks and
+        logic. I did notice that it was more effective compared to the regular GPT 5 at solving bugs, but I did not ntoice that it had a greater
+        context window or was able drastically improve its ability to reason out solutions. I believe that part of the reason may tie back
+        to the API vs Flagship model discrepancy that I noted in my successes.txt file, as there is a possiblity that the Codex CLI + Codex Model
+        provided directly by OpenAI is much more effective at programming implememtation compared to the model integrated into Cursor. This did
+        bring up a very interesting comparison, and for my next project, I want to have a greater focus on utilizing the Codex CLI and see if
+        it is more effective than Cursor, which I have been using since the start of this class (suggested in the first lecture).
+
+        Overall, GPT 5 Codex was fairly effective at completing the assignment, but ran into a few issues that it was not able to solve and had
+        similar issues as GPT 5 when it came to iterating upon continuously incorrect implementations. However, as mentioned previously, I believe
+        that using the Codex CLI will prove to be much more effective.
+
+    - Google Gemini 2.5:
+        I found that Google Gemini 2.5 was very ineffective at providing a useable implementation for the project, and many times, I would find that
+        the implementation strategies that it would use had a shallow amount of thought attributed to them (for instance, they would seem correct at
+        first glance, but in reality was incorrect upon more complex testing). Additionally, I found that when the model encountered a bug, one of 3
+        situations would occur:
+
+            1. Able to successfully solve it upon 1-2 iterations
+            2. If the models was not able to solve it upon 1-2 iterations, then these two situations would occur:
+                a. Continuously iterate incorrect solutions -> would produce an output that likely reverted someof the successful changes that we made
+                   previously, which in turn, would resulted in a more greatly flawed output. Eventually, upon reaching this end result, the model would
+                   also say that it "reached a successful solution and was able to fix the bug", which was false.
+                b. The model would alter the existing test cases to adhere to its solution. Typically, these alterations were not complicated, but rather
+                   very simple tests that were almost guaranteed to pass every time and typically were removed from the concept and implementation of ability
+                   type qualifier and a bitpattern type qualifier
+
+        This was at first a very surprising result as in the past, I have heard numerous great things about Gemini 2.5. However, upon further investigation,
+        I found that many others online had similar experiences as me, and found that the quality of Gemini 2.5 has deteriorated greatly within the last 1-3
+        months:
+
+            - https://www.reddit.com/r/GoogleGeminiAI/comments/1nrtajn/google_gemini_25_pro_performance_has_tanked/
+            - https://www.reddit.com/r/Bard/comments/1lmsq4o/gemini_25_pro_is_a_disappointment_to_many_but_is/ (this one discusses people's general disappointment)
+            - https://www.reddit.com/r/Bard/comments/1nvzahq/gemini_25_pro_became_rubbish_and_flash_is/
+            - https://www.reddit.com/r/Bard/comments/1nje4dt/gemini_25_pro_is_now_giving_its_worst_answers_yet/
+
+        Due to this, I believe that for the time being, Google Gemini 2.5 is not a viable model to utilize for aiding in projects. I plan on also coming back
+        to it at a later time once the quality improves (which I expect it to since it was previously very effective)
+
+    - Composer 1 (Cursor Developed Model)
+        I found this model to be the least effective and at every step, there were numerous issues that it presented me with. For instance, when beginning the
+        implementation, the model altered numerous already correct files, which in turn, triggered multiple full restarts as it was breaking already working
+        code. To me, this also makes sense, as Cursor is not a company that is focused on creating the most cutting-edge and innovative AI models, but rather
+        focuses on creating a product that combines the already best existing AI models with a traditional IDE. Due to this, I was not expecting much from the
+        model, but I still believe that it is extremely impressive that the team at Cursor was able to develop a fairly acceptable model (seems to be on par with
+        the early GPT and Claude models)
+
+2. One major failure that I encountered during this project was that due to the complexity of the project and the background context required to understand
+and create a working implementation, I found that many of the models would hallucinate extremelty greatly to me For instance, if I were to ask any of the following
+questions, I was likely to be met with a very falsified output:
+
+    1. Do you understand the discussion in full? Do you have any questions:
+        this was likely to trigger the model to say "Yes, I understand completely", when it was missing crucial context
+    2. Can you explain your implementation to me?:
+        This was likely to trigger the model to give a proper conceptual understanding of the implementation, but in reality, it would contradict
+        its actual implementation. Due to this, it made it difficult to understand where the issue lay, as without delving deep into the AI's
+        solution, I was unable to find the source of the issue
+
+This was interesting to me, as in the past projects, I have never encountered such a situation in which the AI models would explicitely provide
+false information that was entirely incorrect (there were instances where they would provide responses that were slightly incorrect, but this
+was acceptable as it was not difficult to understand where the issue was).
+
+I am not entirely sure why this was the case, but I decided to
+do some investigation into the strengths of different AI models and how each one is typically used by individuals:
+
+    - https://creatoreconomy.so/p/an-opinionated-guide-on-which-ai-model-2025
+    - https://artificialanalysis.ai/models
+    - https://www.reddit.com/r/artificial/comments/1jzkjnc/my_completely_subjective_comparison_of_the_major/
+    - https://livebench.ai/#/
+
+The above content does not comprise the entirety of my research, but contains what I found to be the most relevant and effective information. This
+was incredibly insightful, as I did not realize that even amongst programming and computer science tasks, certain models excelled more greatly that
+others. For instance, I did previously learn that certain models were better for creative fields (such as writing and email creation and literary
+analysis), and others were better at mathematics (including both math problems and research) and others were better at computer science and programming.
+This made sense to me as AI models were not initially designed simply for programmers and those sutdying computer science, but rather were designed
+as tools to be used by the entire world, and the vast majority of people are not in computer science or programming. However, I did not realize that
+certain tasks in computer science (such as mathematical reasoning, deep research and linguistics) had different models that excelled at it. However,
+this also makes sense upon further consideration as I feel that computer science is a very broad subject, and even within it, there are various roles
+that prioritize different aspects of the field to develop (such as those that prefer more front-end development, etc.).
+
+This also aligns with my previous experiences, as I found that certain models excelled more at front-end development while others excelled more
+greatly at back-end development, etc. Looking specifically at the url: https://livebench.ai/#/ (which was mentioned in class earlier in the quarter
+as well), I found findigns that also aligned with my experience. For instance, the Claude series was by far the most effective for complex coding
+problems and research, which I both found to be true as Claude 4.5 Sonnet was able to effectively parse through information, find relevant files,
+and analyze them effectively as compared to GPT 5.
+
+Due to this, starting with the next project, I first want to do the following:
+
+    1. Analyze the project in its entirety (already did for this one as well) and identify what I believe to be the core areas of development (i.e.
+       it could be deep research, front-end development, integrating with existing frameworks, etc.)
+    2. From there, I want to use the aforementioned links and websites to find the AI model that I believe to be the strongest at the areas of
+       development. This has the benefit of allowing me solve the issue with numerous AI models, and thus not fixated on a singular one, while
+       also allowing me to selectively choose based off of prior knowledge on their strengths (can save time and be more focused on finding the
+       ones that are the most effective for the task)
+
+3. While this was mentioned previously as well, I want to provide a great amount of attention towards the issue of chat context windows amongst
+the aforementioned AI models. In last weeks lecture, we also learned from the guest speaker that the major issue that he and his collegues face
+is the problem of limited chat context amongst AI models. He explained how he believes that it is one of the greatest limitations faced currently
+in terms of using AI models. During the lecture, I agreed with him as I did have previous experience with such issues, but I noticed the full extent
+to which it may be a problem during the development of this project. For instance, I felt that each of my major issues encountered were due to
+a lack of context available:
+
+    1. Limited amount of context triggered many restarts frequently
+    2. Each time a restart was triggered, a significant amount of context would be used when the new model was learning the information discovered
+       by the previous one -> made it very ineffective for development as chats were cycled constantly.
+    3. Due to the limited amount of context avaiable, I had to be selective with the information that I wanted the model to learn from (specifically
+       regarding the Checker-Framework due to the density of its content)
+
+Ultimately, the above situations made it feel that the AI was sometimes more restrictive when it came to aiding, as I found that a good section of my
+time was spent having to reteach the model information that it should typically have already learned. As a result, there was a good portion of time
+spent towards just providing instructions, rather than having a constructive development discussion alongside the model.
+
+Because of this, I felt that when presented with more difficult problems that involve a deeper understanding of a well-developed framework or an
+existing solution, it may be very difficult to utilize my current strategy of using Cursor + preferred AI model. This is because the context window
+for each model is fairly low (at a few hundred thousand tokens). Due to this, I want to begin exploring alternative solutions, such as using the Codex
+CLI, or finding alternative applications such as Windsurf to assist in the completion of my assignments.

@@ -1,0 +1,145 @@
+1. One major success that I had during the completion of this project was using ChatGPT 5, but specifically through the ChatGPT website (ChatGPT.com)
+as opposed to the model that is in-built into the Cursor application. The reason for this is because much of the project was dependent on our
+understanding of the Checker-Framework, and as such, the provided manual was a crucial source of information. Furthermore, as the basis of this
+project was to solve an issue that was available on GitHub, I found that I spent a good portion of my time (the time allocated towards researching
+and developing a fundamental understanding) reading through documentation and exploring code files on GitHub. Specifically, I would say that my
+process for understanding the assignment was the following:
+
+   1. Read through initial issue #3211 on GitHub
+   2. Look through associated links and documents (issue #3210, typetools/jdk#43, etc.)
+   3. Continue reading through associated links and documents from step 2. and also read through Checker-Framework manual
+   4. Continue learning by performing steps 1-3 until my understanding is adequate to understand and solve the issue
+
+In the past, whenever I would develop personal projects, I would mostly use OpenAI's newest GPT model (through ChatGPT.com typically) as I
+felt that doing so provided a good balance between manual development while utilizing the benefits of AI models (which I found to be their
+ability to aprse through and analyze large amounts of information + being able to accurately find relevant sources). Due to this, while I
+was establishing a fundamental understanding of the assignment, I wanted to follow a similar strategy and utilize AI to improve the effectiveness
+and efficiency of my learning. To do this, I would treat the AI model (GPT 5) as a learning buddy/teacher, and would ask it questions regarding
+the content to ensure that my understanding was fully accurate. I found this to be extremely effective, and also found that my ability to understanding
+an otherwise dense amount of content was much higher than if I were to parse through it on my own.
+
+Additionally, one other benefit I noticed is that the chat context appeared to be much more substantial compared to the chat context if I were
+to use the integrated GPT 5 model in Cursor. When using the model that is in-built into Cursor, I have found that I can only maintain a short
+conversation that has a few back and forth responses before the context used reaches an amount that deteriorates the quality of the model's output.
+Furthermore, once this limit is reached, there are numerous moments in which that the content outputted by the model is either partially incorrect
+or irrelevant to the ongoing conversation. However, this was not an issue at all with the model in ChatGPT.com, as throughout the entirety of the
+conversation, I felt that the model's output and ability to understand my input was at a consistently high level.
+
+Additionally, I noticed that the context window of the chat was much greater as well. I was curious about the difference as I was wondering why there
+was such a difference between the GPT 5 model availble on the website vs the GPT 5 model built into Cursor, as both should be the same fundamental AI model.
+At first, I believed that the issue may stem from Cursor's software, and potentially there is some circumstance that interferes with the effectiveness of the
+API calls to GPT 5 and the model's responses.
+
+Eventually, after doing some investigation and research, I found the API pricing strategy that OpenAI established for individuals and companies wanting to use
+their models: https://openai.com/api/
+
+Additionally, I also found that there are numerous individuals online that opt to use the API rather than the website as the pricing model for the API is
+cheaper than a monthly subscription to the ChatGPT model. I found a few comparisons they made between their experience using OpenAI's API vs paying
+for a monthly subscription and using the website:
+
+   - https://www.reddit.com/r/ChatGPTPro/comments/1g8talv/chatgpt_through_api_is_giving_different_outputs/
+   - https://community.openai.com/t/chatgpts-api-returns-worse-web-search-results-than-its-web-ui-and-it-cant-explain-to-me-why/1234542
+   - https://www.reddit.com/r/OpenAI/comments/1mokw4z/why_do_chatgptcom_answers_sometimes_differ/
+   - https://community.openai.com/t/is-api-gpt4-way-less-intelligent-than-chatgpt4/253218
+
+Through these forums and online discussion boards, I found that the experiences of many users using ChatGPT API vs the model available on the website mirrored
+my own, and that was a common pattern that the ChatGPT API (and as such, any applications that use it such as Cursor) produced inferior content and responses
+as compared to the model available on the website.
+
+It is important to note that many of the links that I provided above are from 2023 and 2024, meaning that they are 2-3 years old. While there is a substantial
+chance that OpenAI has addressed many of the concerns listed by users. However, I still believe that it is likely that many of the issues still persist as the
+ChatGPT model on the website is the flagship product that many users around the world associate with OpenAI (this is especially true for users that do not
+specialize in computer science, as they are more unlikely to not have interactions with the ChatGPT API as it is more commonly used in programming
+applications). This would indicate that typically, the ChatGPT model on the website is held to a much higher standard and more likely than not has
+great amount of resources allocated to its performance as compared to the API model. This would help explain why I had a greater amount of success
+using the model available on the website as compared to the one available through Cursor which uses API input and output.
+
+2. Another success that I had was switching from using my preferred AI model (ChatGPT 5 + Cursor) to Claude 4.5 Sonnet w/ Cursor. (This is
+discussed in a greater amount of context in failures.txt #1). After my discovery that I mentioned in successes.txt #1, I realized that utilizing the
+ChatGPT 5 model for coding may be sub-optimal, as it appears to be inferior to the GPT 5 model available on the website, which was already relative
+in ability and quality of output to other AI models. Due to this, I wanted to test out different AI models for this project, and as such, did
+some research on the most effective ones (this also coincided with the guest lecture during last week's class as there was a brief period of discussion
+that exmained others' experience with their preferred AI model -> most people said that GPT 5 was not very effective):
+
+   - https://www.reddit.com/r/ChatGPTCoding/comments/1md37ak/whats_the_best_ai_coding_setup_for_developers_in/
+   - https://www.reddit.com/r/LocalLLaMA/comments/1k0nxlb/it_is_almost_may_of_2025_what_do_you_consider_to/
+   - https://morethanmonkeys.medium.com/best-ai-coding-assistants-in-2025-gpt-5-claude-4-gemini-and-more-compared-ee3b8e36c435
+   - https://www.youtube.com/watch?v=KbbXjbX2Hec
+
+While the above does not contain the entirety of the content exploration that I did, I found that they highlighted the general pattern I found amongst
+users regarding their preferred AI model: most people use one of the models between the GPT series, the Claude series, and Google Gemini.
+
+Eventually, after exploring each of the models, I found that using Claude 4.5 Sonnet was the most effective and resolved many of the issues that I had
+with GPT 5 (had a much greater context window -> allowed it to be much more accurate + also would spend more time exploring relevant files to see other
+implementation strategies -> was especially relevant for this project as there were already numerous examples of existing type qualifier that would
+help serve as a basis for our implementation).
+
+Additionally, due to the increased context window size, I found that I had to restart and/or change chats much less frequently than I would if I were
+using ChatGPT 5 or Google Gemini 2.5. Due to this, it was much easier to keep a consistent flow of logic, as conversations would not have to be abruptly
+stopped and restarted from the beginning. This also had the added benefit of allowing my context.txt file (keeps relevant information for AI model to
+read from and add to in order to imrpove background understanding + easily being able to find important context) to be much smaller and concise than
+it typically is, as usually, I have to add somewhat large amounts of context + information as I am unsure of exactly what is effective for the AI model's
+understanding.
+
+Furthermore, I found that when Claude 4.5 Sonnet had an issue or was faced with a bug that it could not solve, it was able to follow my initial instructions
+of "discussing with me in order to find a solution together" much more effectively. I believe that this is due to the much greater context window, as it
+was able to determine which information from the earlier conversation was more relevant and assign greater attention to it. Due to this, when the model
+did face a bug that it was not able to solve after a few iterations, it would do the following:
+
+   - 1. Stop implementation and revert any relevant changes made so that the original implementation was not altered
+   - 2. Explain the issue, what it attempted, and what improvements/issues were made/still remaining
+   - 3. Prompt me for input -> shifted foxus towards a productive conversation that help us develop greater context for fixing the issue
+
+I found that there were two main benefits to above workflow:
+
+   - Allowed me to be much more naturally involved with the implementation as compared to other models (typically, I would have to stop the "thinking"
+     of a model in order to provide input, which I believed caused issues as I created unnatural stops in the model's workflow)
+   - Helped resolve major issues much more effectively as there was a section of workflow allocated purely to improving context of situation ->
+     prevented typicaly issue of AI model attempting multiple solutions on its own (which typically did not result in success)
+
+Ultimately, this helped me to be much more effective in the overall implementation process, as I felt that my role was much more similar to a peer
+developer. Through this, I was able to aid the model in identifying fixes to many issues, which in turn, provided a much smoother and effective
+workflow.
+
+Additionally, I also feel that it is important to note that I achieved great success with the actual programming aspect as well, as during it, the AI
+model was able to effectively break down the required steps, discus with me to ensure my understanding and allow me to imrpove its understanding as well
+and progressively work towards creating a solution. Additionally, the model was able to effectively re-read the existing + ongoing context file that we
+have been building, which in turn, made it especially effective for new context chats to develop a strong understanding of the existing implementation
+successes.
+
+3. Another success that I had was utilizing a various of the "Big Daddy" strategy, but specifically tailored towards the assignment, which involved
+the following:
+
+   - Have the model refer to me as "Mr. Aditya" and call me the name at the end of every interaction that we have
+   - Have the model maintain a list of important information that it should always refer back to before the start of any conversation. This included
+     the following:
+
+         - Originally, I had an important_context.txt file in my local computer's downloads folders that contained relevant background context regarding
+           the project's implementation (such as content from the Checker-Framework manual, important tibbits that I added manually to remember, etc.)
+         - URLs (which the model would access using its web-search functionality) relating to issues #3211 and #3210, the Checker-framework GitHub repo,
+           and a few others that I felt were helpful towards the development of the project
+
+   - Make sure that each time the AI model is about to give a response, have it read through each of the above content and see if its response aligns with
+     what we already know to be helpful and correct. If it does not, then it should self-iterate until its response does, or its implementation aligns
+     with it.
+
+In the past, I used the "Big Daddy" stategy, but my use of the strategy was simply limited to the first bullet point as a way to prompt the AI to
+remember important context. However, this time, I added many most constraints and rules in order to help the accuracy of the AI models' output and
+abilty to reason and learn with logic.
+
+I am unsure if this is due to the greater context window of the Claude 4.5 Sonnet model as compared to GPT 5, but I found that the strategy was highly effective,
+and helped not only improve the quality of the output in general, but also maintain it for a much greater percentage of the chat context used. For instance, with GPT 5,
+I found that typically around when 50% of the chat context is used, the model forgets to call me "Mr. Aditya", which indicates that context is lost around that period
+of time. This in turn idnicates that whatever implementation it does produce is likely to be fairly faulty, and as mentioned in class, indicates that I should
+restart the implementation. However, this time, I found that up until 85% context used, the model referred to me as Mr. Aditya, which was a significant improvement,
+and each time before it did, it would mention that it compared its output and solution against the existing information that we know to be correct. I am not entirely
+certain how accurate the model was in comparing its solution against existing information, but based off the quality of its implementation, I am fairly certain that
+it did accurately compare its solution to a good extent.
+
+I am very interested in why this may be the case, but I found that the modified strategy has a much better result as compared to my previous usages. In the past,
+I found that the strategy would only improve the amount of context used before the model loses context by around 10-15%, which while fairly significant, in reality
+only allows for maybe 2-3 more interactions before I have to restart. Additionally, as mentioned before, I would typically have to restart the chat around 50%
+context used, which when considering for the amount of context the new chat requires when relearning the infromation from previous chats, only allows for a few
+interactions before the process restarts. Due to this, the new modified "Big Daddy" strategy + my usage of Claude 4.5 sonnet was a major improvement in my workflow
+and I feel that the strategy is especially effective with the Claude 4.5 Sonnet model due to the model's unique advantage of a large context window as compared to
+other models such as GPT 5 or Google Gemini.
